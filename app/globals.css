@@ -1,0 +1,673 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    background-color: var(--color-bg-page) !important;
+    background: var(--color-bg-page) !important;
+  }
+  
+  body {
+    background-color: var(--color-bg-page) !important;
+    background: var(--color-bg-page) !important;
+    color: var(--color-text-main) !important;
+    margin: 0;
+    padding: 0;
+  }
+  
+  #__next,
+  [data-nextjs-scroll-focus-boundary] {
+    background-color: var(--color-bg-page) !important;
+    background: var(--color-bg-page) !important;
+  }
+}
+
+:root {
+  /* --- PRIMARY ACTIONS --- */
+  --color-primary:        #3373FF;
+  --color-primary-hover:   #265ACC;
+  --color-primary-light:   #D6E4FF; /* For focus rings/background highlights */
+
+  /* --- PRESTIGE ACCENTS --- */
+  --color-accent-gold:     #F59E0B; /* Verified Badges */
+  
+  /* --- NEUTRALS (BACKGROUNDS) --- */
+  --color-bg-page:         #F8FAFC; /* Main background */
+  --color-bg-surface:      #FFFFFF; /* Cards, Header, Sidebar */
+  --color-bg-footer:       #0B1A3A; /* Deep Navy */
+
+  /* --- NEUTRALS (TEXT) --- */
+  --color-text-main:       #0F172A; /* Headings, Titles */
+  --color-text-body:       #334155; /* Paragraphs */
+  --color-text-muted:      #64748B; /* Meta data, placeholders */
+
+  /* --- NEUTRALS (BORDERS) --- */
+  --color-border:          #E2E8F0; /* Dividers, Card outlines */
+  
+  /* --- FUNCTIONAL STATES --- */
+  --color-success:          #10B981;
+  --color-error:            #EF4444;
+
+  /* Legacy support (for gradual migration) */
+  --teal: #03C4CB;
+  --regal-blue: #09546A;
+  --regal-gold: #C89B3C;
+  --stone-grey: #121212;
+  --royal-navy: #1B263B;
+  --cloud-white: #F8FAFC;
+  --antique-gold: #F59E0B;
+  --antique-gold-hover: #D97706;
+  --charcoal: #0F172A;
+  --bg-body: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --primary-accent: #3373FF;
+  --secondary-accent: #D6E4FF;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+}
+
+/* Ensure main containers use the new background */
+main,
+main > *,
+[class*="min-h-screen"] {
+  background-color: var(--color-bg-page) !important;
+  background: var(--color-bg-page) !important;
+}
+
+/* Override any gray backgrounds */
+.bg-gray-50,
+.bg-gray-100,
+.bg-white[class*="min-h"] {
+  background-color: var(--color-bg-page) !important;
+  background: var(--color-bg-page) !important;
+}
+
+.gradient-hero {
+  background: radial-gradient(circle at top left, rgba(3, 196, 203, 0.8), rgba(9, 84, 106, 0.95)),
+    linear-gradient(135deg, rgba(10, 77, 96, 0.95), rgba(0, 0, 0, 0.85));
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-regal-blue-500 to-[#C5A059] bg-clip-text text-transparent;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+}
+
+.btn-primary {
+  @apply text-white px-6 py-3 rounded-lg font-semibold
+         transition-all duration-200
+         active:scale-95 shadow-md hover:shadow-lg;
+  background-color: var(--color-primary) !important;
+  background: var(--color-primary) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover) !important;
+  background: var(--color-primary-hover) !important;
+}
+
+.btn-secondary {
+  @apply bg-regal-blue-500 text-white px-6 py-3 rounded-lg font-semibold
+         hover:bg-regal-blue-600 transition-all duration-200
+         active:scale-95 shadow-md hover:shadow-lg;
+}
+
+.btn-outline {
+  @apply border-2 px-6 py-3 rounded-lg font-semibold
+         hover:text-white transition-all duration-200
+         active:scale-95;
+  border-color: #C5A059 !important;
+  color: #C5A059 !important;
+}
+
+.btn-outline:hover {
+  background-color: #C5A059 !important;
+  background: #C5A059 !important;
+}
+
+.input-field {
+  @apply w-full px-4 py-3 border border-gray-300 rounded-lg
+         focus:outline-none focus:ring-2 focus:border-transparent
+         transition-all duration-200;
+}
+
+.input-field:focus {
+  --tw-ring-color: var(--color-primary-light) !important;
+  ring-color: var(--color-primary-light) !important;
+  box-shadow: 0 0 0 2px var(--color-primary-light) !important;
+}
+
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+}
+
+.badge-success {
+  @apply badge bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply badge bg-yellow-100 text-yellow-800;
+}
+
+.badge-info {
+  @apply badge bg-blue-100 text-blue-800;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 3px solid rgba(20, 184, 166, 0.1);
+  border-radius: 50%;
+  border-top: 3px solid #14b8a6;
+  width: 1.25rem;
+  height: 1.25rem;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Credit Card Flip Animation */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+@keyframes tealGlow {
+  0% {
+    box-shadow: 0 0 5px rgba(3, 196, 203, 0.5);
+    opacity: 0.5;
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(3, 196, 203, 1), 0 0 40px rgba(3, 196, 203, 0.7);
+    opacity: 1;
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(3, 196, 203, 0.9), 0 0 30px rgba(3, 196, 203, 0.5);
+    opacity: 1;
+  }
+}
+
+@keyframes tealLineRight {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  100% {
+    height: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes tealLightMove {
+  0% {
+    left: 0px;
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    left: calc(100% - 8px);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tealLineDown {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    height: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes tealLineMoveRight {
+  0% {
+    left: 0px;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  80% {
+    left: calc(100% - 4px);
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    left: calc(100% - 4px);
+    opacity: 0;
+    transform: translateX(4px);
+  }
+}
+
+.flip-card-inner {
+  transition: transform 0.8s;
+}
+
+@keyframes checkAnim {
+  0% {
+    height: 0;
+  }
+  100% {
+    height: 10px;
+  }
+}
+
+/* Product Card Hover Effect */
+.product-card {
+  position: relative;
+  width: 220px;
+  height: 320px;
+  background: mediumturquoise;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  font-weight: bold;
+  border-radius: 15px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.product-card::before,
+.product-card::after {
+  position: absolute;
+  content: "";
+  width: 20%;
+  height: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  font-weight: bold;
+  background-color: lightblue;
+  transition: all 0.5s;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.product-card::before {
+  top: 0;
+  right: 0;
+  border-radius: 0 15px 0 100%;
+}
+
+.product-card::after {
+  bottom: 0;
+  left: 0;
+  border-radius: 0 100% 0 15px;
+}
+
+.product-card:hover::before,
+.product-card:hover::after {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  transition: all 0.5s;
+}
+
+.product-card:hover::after {
+  content: "HELLO";
+  color: white;
+}
+
+/* Page Loader Animation */
+.page-loader {
+  width: 48px;
+  height: 48px;
+  margin: auto;
+  position: relative;
+}
+
+.page-loader:before {
+  content: '';
+  width: 48px;
+  height: 5px;
+  background: #f0808050;
+  position: absolute;
+  top: 60px;
+  left: 0;
+  border-radius: 50%;
+  animation: shadow324 0.5s linear infinite;
+}
+
+.page-loader:after {
+  content: '';
+  width: 100%;
+  height: 100%;
+  background: #f08080;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 4px;
+  animation: jump7456 0.5s linear infinite;
+}
+
+@keyframes jump7456 {
+  15% {
+    border-bottom-right-radius: 3px;
+  }
+
+  25% {
+    transform: translateY(9px) rotate(22.5deg);
+  }
+
+  50% {
+    transform: translateY(18px) scale(1, 0.9) rotate(45deg);
+    border-bottom-right-radius: 40px;
+  }
+
+  75% {
+    transform: translateY(9px) rotate(67.5deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(90deg);
+  }
+}
+
+@keyframes shadow324 {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+
+  50% {
+    transform: scale(1.2, 1);
+  }
+}
+
+@keyframes like-effect {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes dislike-effect {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-like-effect {
+  animation: like-effect 400ms ease;
+}
+
+.animate-dislike-effect {
+  animation: dislike-effect 400ms ease;
+}
+
+/* Hide scrollbar for category navigation */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
+
+/* Loader Animation */
+.loader-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader {
+  width: 80px;
+  height: 50px;
+  position: relative;
+}
+
+.loader-text {
+  position: absolute;
+  top: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--color-primary);
+  animation: text_713 3.5s ease both infinite;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.load {
+  background-color: var(--color-primary);
+  border-radius: 50px;
+  display: block;
+  height: 16px;
+  width: 16px;
+  bottom: 0;
+  position: absolute;
+  transform: translateX(64px);
+  animation: loading_713 3.5s ease both infinite;
+}
+
+.load::before {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-primary-light);
+  border-radius: inherit;
+  animation: loading2_713 3.5s ease both infinite;
+}
+
+@keyframes text_713 {
+  0% {
+    letter-spacing: 1px;
+    transform: translateX(0px);
+  }
+
+  40% {
+    letter-spacing: 2px;
+    transform: translateX(26px);
+  }
+
+  80% {
+    letter-spacing: 1px;
+    transform: translateX(32px);
+  }
+
+  90% {
+    letter-spacing: 2px;
+    transform: translateX(0px);
+  }
+
+  100% {
+    letter-spacing: 1px;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes loading_713 {
+  0% {
+    width: 16px;
+    transform: translateX(0px);
+  }
+
+  40% {
+    width: 100%;
+    transform: translateX(0px);
+  }
+
+  80% {
+    width: 16px;
+    transform: translateX(64px);
+  }
+
+  90% {
+    width: 100%;
+    transform: translateX(0px);
+  }
+
+  100% {
+    width: 16px;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes loading2_713 {
+  0% {
+    transform: translateX(0px);
+    width: 16px;
+  }
+
+  40% {
+    transform: translateX(0%);
+    width: 80%;
+  }
+
+  80% {
+    width: 100%;
+    transform: translateX(0px);
+  }
+
+  90% {
+    width: 80%;
+    transform: translateX(15px);
+  }
+
+  100% {
+    transform: translateX(0px);
+    width: 16px;
+  }
+}
+
+/* Burger Menu Animation */
+.burger input:checked ~ span:nth-of-type(1) {
+  transform: rotate(45deg);
+  top: 0px;
+  left: 5px;
+}
+
+.burger input:checked ~ span:nth-of-type(2) {
+  width: 0%;
+  opacity: 0;
+}
+
+.burger input:checked ~ span:nth-of-type(3) {
+  transform: rotate(-45deg);
+  top: 28px;
+  left: 5px;
+}
+
+/* Favorite Button Animation */
+.favorite-container input:checked ~ .favorite-checkmark path {
+  fill: #FF5353;
+  stroke-width: 0;
+}
+
+.favorite-container input:checked ~ .favorite-checkmark {
+  animation: like_effect 400ms ease;
+}
+
+.favorite-checkmark.like-animation {
+  animation: like_effect 400ms ease;
+}
+
+.favorite-checkmark.dislike-animation {
+  animation: dislike_effect 400ms ease;
+}
+
+@keyframes like_effect {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes dislike_effect {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
