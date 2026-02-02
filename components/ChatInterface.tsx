@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import {
     Search,
     Plus,
@@ -23,14 +24,15 @@ import {
     MapPin,
     Users,
     Archive,
-    User
+    User,
+    ShieldCheck
 } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 
 // --- Types ---
-type MessageType = 'text' | 'business-card' | 'custom-offer' | 'payment-link' | 'image';
+type MessageType = 'text' | 'business-card' | 'custom-offer' | 'payment-link' | 'image' | 'compliance-check';
 
 interface Message {
     id: string;
@@ -176,8 +178,9 @@ export default function ChatInterface() {
     const [selectedContactId, setSelectedContactId] = useState<string | null>('1');
     const [messages, setMessages] = useState<Message[]>(initialMessages);
     const [inputText, setInputText] = useState('');
-    const [showActions, setShowActions] = useState(true); // Default to true to show buttons
+    const [showActions, setShowActions] = useState(true); 
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const [parent] = useAutoAnimate(); // --- AUTO-ANIMATE HOOK ---
 
     const selectedContact = mockContacts.find(c => c.id === selectedContactId) || mockContacts[0];
 
@@ -359,6 +362,46 @@ export default function ChatInterface() {
         </div>
     );
 
+    const renderComplianceCheck = (content: any) => (
+        <div className="w-80 bg-slate-900 rounded-2xl border border-orange-500/30 p-5 space-y-4 shadow-2xl">
+            <div className="flex items-center gap-3">
+                <div className="p-2 bg-orange-500/10 rounded-lg">
+                    <ShieldCheck className="text-orange-500 w-6 h-6" />
+                </div>
+                <div>
+                    <h4 className="text-white font-bold text-sm">UAE Trade Verification</h4>
+                    <p className="text-[10px] text-slate-400 uppercase tracking-widest">Active Audit</p>
+                </div>
+            </div>
+            <div className="space-y-2">
+                <div className="flex justify-between text-xs">
+                    <span className="text-slate-500">License No:</span>
+                    <span className="text-slate-200 font-mono">{content.licenseNo}</span>
+                </div>
+                <div className="flex justify-between text-xs">
+                    <span className="text-slate-500">Authority:</span>
+                    <span className="text-slate-200">{content.authority}</span>
+                </div>
+                <div className="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
+                    <motion.div 
+                        initial={{ width: 0 }}
+                        animate={{ width: '100%' }}
+                        transition={{ duration: 2 }}
+                        className="h-full bg-orange-500"
+                    />
+                </div>
+            </div>
+            <div className="flex gap-2">
+                <span className="bg-green-500/10 text-green-500 text-[10px] font-bold px-2 py-0.5 rounded-full border border-green-500/20">
+                    VALID_LICENSE
+                </span>
+                <span className="bg-blue-500/10 text-blue-500 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-500/20">
+                    VAT_REGISTERED
+                </span>
+            </div>
+        </div>
+    );
+
     return (
         <div className="flex h-full bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
             {/* Chat List Sidebar */}
@@ -496,7 +539,7 @@ export default function ChatInterface() {
                 )}
 
                 {/* Messages Scroll Area */}
-                <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
+                <div ref={parent} className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
                     {messages.map((msg) => {
                         const isMe = msg.sender === 'me';
                         return (
@@ -521,6 +564,7 @@ export default function ChatInterface() {
                                         {msg.type === 'business-card' && renderBusinessCard(msg.content, isMe)}
                                         {msg.type === 'custom-offer' && renderCustomOffer(msg.content, isMe)}
                                         {msg.type === 'payment-link' && renderPaymentLink(msg.content, isMe)}
+                                        {msg.type === 'compliance-check' && renderComplianceCheck(msg.content)}
 
                                         <span className="text-[10px] text-gray-400 mt-1 px-1">
                                             {msg.timestamp}
@@ -537,12 +581,26 @@ export default function ChatInterface() {
                 <div className="border-t border-gray-200 bg-white">
                     {/* Action Buttons Row */}
                     <div className="flex items-center gap-2 p-3 overflow-x-auto no-scrollbar border-b border-gray-100">
-                        {['Review Supplier', 'Business Card', 'Product List', 'Transport', 'Custom Request', 'File a complaint'].map((action) => (
+                        {['Review Supplier', 'Business Card', 'Product List', 'Transport', 'Custom Request', 'Compliance Audit', 'File a complaint'].map((action) => (
                             <button
                                 key={action}
                                 onClick={() => {
                                     if (action === 'Business Card') sendSpecialMessage('business-card');
                                     else if (action === 'Custom Request') sendSpecialMessage('custom-offer');
+                                    else if (action === 'Compliance Audit') {
+                                        const newMessage: Message = {
+                                            id: Date.now().toString(),
+                                            type: 'compliance-check',
+                                            content: {
+                                                licenseNo: 'TL-102948-DXB',
+                                                authority: 'Dubai Economy (DED)',
+                                            },
+                                            sender: 'me',
+                                            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                                            status: 'sent',
+                                        };
+                                        setMessages([...messages, newMessage]);
+                                    }
                                     else if (action === 'Review Supplier') console.log('Review Supplier clicked');
                                     else if (action === 'Product List') console.log('Product List clicked');
                                     else if (action === 'Transport') console.log('Transport clicked');

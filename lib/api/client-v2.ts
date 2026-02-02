@@ -1101,6 +1101,69 @@ export const apiClient = {
       return apiRequest('/analytics/buyer/dashboard');
     },
   },
+
+  // ==========================================================================
+  // BOOKINGS (V5) - Backend: /api/v1/bookings/*
+  // ==========================================================================
+  bookings: {
+    /**
+     * Create a warehouse reservation
+     * POST /api/v1/bookings/warehouse/reserve
+     */
+    reserveWarehouse: async (bookingData: {
+      warehouseId: string;
+      startDate: string;
+      endDate: string;
+      quantity: number;
+      spaceType?: string;
+      pricePerUnit: number;
+      notes?: string;
+      currency?: string;
+    }) => {
+      return apiRequest('/bookings/warehouse/reserve', {
+        method: 'POST',
+        body: JSON.stringify(bookingData),
+      });
+    },
+
+    /**
+     * Confirm a reservation with payment
+     * POST /api/v1/bookings/warehouse/confirm
+     */
+    confirmReservation: async (reservationId: string, paymentId: string) => {
+      return apiRequest('/bookings/warehouse/confirm', {
+        method: 'POST',
+        body: JSON.stringify({ reservationId, paymentId }),
+      });
+    },
+
+    /**
+     * Get all reservations for the logged-in business
+     * GET /api/v1/bookings/my-reservations
+     */
+    getMyReservations: async (params?: { page?: number; limit?: number; status?: string }) => {
+      const query = new URLSearchParams();
+      if (params) {
+        Object.entries(params).forEach(([key, value]) => {
+          if (value !== undefined) query.append(key, value.toString());
+        });
+      }
+      return apiRequest(`/bookings/my-reservations?${query.toString()}`);
+    },
+  },
+
+  // ==========================================================================
+  // LOGISTICS (V6) - Backend: /api/v1/logistics/*
+  // ==========================================================================
+  logistics: {
+    /**
+     * Get real-time tracking for an AWB
+     * GET /api/v1/logistics/track/:awbNumber
+     */
+    trackShipment: async (awbNumber: string) => {
+      return apiRequest(`/logistics/track/${awbNumber}`);
+    },
+  },
 };
 
 // ============================================================================
